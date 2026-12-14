@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Услуга | Гарант Благоустройств</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: #333; line-height: 1.6; background: #fff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; border: none; }
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 20px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; font-size: 16px; font-weight: 700; border-radius: 8px; text-transform: uppercase; }
+    .btn--primary { background: #d4a31a; color: #fff; border: 2px solid #d4a31a; }
+    .header-top { background: #2c2f33; color: #fff; padding: 10px 0; position: sticky; top: 0; z-index: 100; border-bottom: 3px solid #d4a31a; }
+    .header-top .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .header-logo { display: flex; align-items: center; gap: 15px; flex-shrink: 0; }
+    .header-logo img { height: 65px; width: auto; border-radius: 50%; object-fit: cover; }
+    .header-logo-text { display: flex; flex-direction: column; justify-content: center; line-height: 1.1; }
+    .header-logo-text span { font-size: 20px; font-weight: 800; color: #fff; text-transform: uppercase; }
+    .header-logo-text strong { color: #d4a31a; font-size: 20px; font-weight: 800; text-transform: uppercase; }
+    .header-menu { display: flex; gap: 20px; align-items: center; }
+    .header-menu > li > a { color: #fff; font-size: 14px; font-weight: 600; text-transform: uppercase; white-space: nowrap; }
+    .header-info { display: flex; align-items: center; gap: 15px; font-size: 14px; white-space: nowrap; }
+    .header-info a { color: #fff; font-weight: 800; font-size: 18px; }
+    .page-hero { background: #2c2f33; color: #fff; padding: 60px 0; border-bottom: 3px solid #d4a31a; }
+    .service-content { max-width: 900px; margin: 60px auto; padding: 0 20px; }
+    .service-content h2 { font-size: 32px; margin: 40px 0 20px; color: #2c2f33; text-transform: uppercase; }
+    .service-content p { font-size: 17px; color: #444; margin-bottom: 16px; }
+    .service-content ul { margin-bottom: 20px; padding-left: 20px; }
+    .service-content li { font-size: 17px; color: #444; margin-bottom: 10px; position: relative; }
+    .service-content li::before { content: '✔'; position: absolute; left: -20px; color: #d4a31a; font-weight: 900; }
+    .cta-box { background: #f4f5f7; padding: 40px; border-radius: 12px; margin-top: 40px; border-left: 6px solid #d4a31a; }
+    .cta-box h3 { font-size: 24px; margin-bottom: 10px; color: #2c2f33; }
+    .cta-box form { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .cta-box input { padding: 15px; border: 2px solid #ccc; border-radius: 8px; font-size: 16px; flex: 1; min-width: 200px; }
+    .footer { background: #2c2f33; color: #ccc; padding: 70px 0 0; }
+    .footer__inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
+    .footer__col h4 { color: #fff; font-size: 18px; margin-bottom: 20px; text-transform: uppercase; }
+    .footer__col a { display: block; margin-bottom: 12px; color: #ccc; }
+    .footer__bottom { border-top: 1px solid #3a3e44; padding: 24px 0; text-align: center; color: #777; }
+    @media (max-width: 1024px) { .header-menu, .header-info { display: none; } }
+    @media (max-width: 768px) { .footer__inner { grid-template-columns: 1fr; } .cta-box form { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+<header class="header-top">
+  <div class="container">
+    <a href="index.html" class="header-logo"><img src="img/logo.jpeg" alt="Логотип"><div class="header-logo-text"><span>ГАРАНТ</span><strong>БЛАГОУСТРОЙСТВ</strong></div></a>
+    <ul class="header-menu">
+      <li><a href="index.html">Главная</a></li><li><a href="services.html">Услуги</a></li><li><a href="prices.html">Цены</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="portfolio.html">Объекты</a></li><li><a href="docs.html">Документы</a></li>
+    </ul>
+    <div class="header-info"><span style="color:#aaa;">Москва и МО</span><a href="tel:+79269690325">+7 (926) 969-03-25</a></div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <!-- Эти элементы будут заполняться скриптом ниже -->
+    <div id="breadcrumbs" style="color:#d4a31a; margin-bottom:10px;"></div>
+    <h1 id="page-title">Загрузка...</h1>
+  </div>
+</section>
+
+<div class="service-content" id="content-box">
+  <!-- Сюда вставится текст -->
+</div>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__col"><a href="index.html" class="header-logo" style="margin-bottom:20px;"><img src="img/logo.jpeg" alt="Логотип"><div class="header-logo-text"><span>ГАРАНТ</span><strong>БЛАГОУСТРОЙСТВ</strong></div></a><p style="color:#999;">Асфальтирование под ключ в Москве и МО.</p></div>
+    <div class="footer__col"><h4>Разделы</h4><a href="services.html">Услуги</a><a href="prices.html">Цены</a><a href="portfolio.html">Объекты</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a><a href="docs.html">Документы</a></div>
+    <div class="footer__col"><h4>Контакты</h4><a href="tel:+79269690325" style="font-size:18px; font-weight:800; color:#fff;">+7 (926) 969-03-25</a><p style="color:#777;">г. Москва и МО</p></div>
+  </div>
+  <div class="footer__bottom"><div class="container">© 2026 Гарант Благоустройств. Все права защищены.</div></div>
+</footer>
+
+<script>
+  // БАЗА ДАННЫХ УСЛУГ
+  const services = {
+    'stroitelstvo': {
+      title: 'Строительство дорог',
+      desc: 'Мы выполняем полный цикл строительства автомобильных дорог в Москве и Московской области. От подготовки основания до укладки финишного слоя асфальта.',
+      features: ['Геодезическая съемка участка', 'Подготовка основания (щебень, песок)', 'Укладка асфальтобетонной смеси', 'Уплотнение катками']
+    },
+    'ukladka': {
+      title: 'Укладка асфальта',
+      desc: 'Профессиональная укладка асфальтобетонных смесей любой сложности на дорогах, дворах, парковках. Используем только свежие смеси с собственных заводов.',
+      features: ['Очистка и подготовка основания', 'Укладка выравнивающего слоя', 'Распределение горячей смеси', 'Уплотнение тяжелыми катками']
+    },
+    'yamochniy': {
+      title: 'Ямочный ремонт',
+      desc: 'Оперативное устранение ям, выбоин и трещин на дорожном покрытии. Используем метод карт для долговечности ремонта.',
+      features: ['Разметка границ ямы', 'Вырезка старого асфальта', 'Очистка основания', 'Заливка битумной эмульсии', 'Укладка новой смеси']
+    },
+    'asfaltirovka': {
+      title: 'Асфальтировка',
+      desc: 'Комплексная асфальтировка территорий любой площади. Работаем с частными лицами и организациями.',
+      features: ['Выезд инженера и смета', 'Собственная спецтехника', 'Соблюдение ГОСТ', 'Гарантия 5 лет']
+    },
+    'remont-asfalta': {
+      title: 'Ремонт асфальта',
+      desc: 'Восстановление эксплуатационных характеристик дорожного покрытия. Устраняем трещины, просадки и разрушения.',
+      features: ['Диагностика покрытия', 'Фрезерование поврежденных зон', 'Заливка трещин', 'Укладка нового слоя']
+    },
+    'zamena': {
+      title: 'Замена асфальта',
+      desc: 'Полный демонтаж старого покрытия и укладка нового. Идеально для сильно изношенных дорог и дворов.',
+      features: ['Снятие старого асфальта', 'Вывоз мусора', 'Подготовка нового основания', 'Укладка финишного слоя']
+    },
+    'kroshka': {
+      title: 'Укладка асфальтовой крошки',
+      desc: 'Экономичное и быстрое решение для дачных участков, временных дорог и подъездных путей.',
+      features: ['Профессиональная разравнивающая техника', 'Укладка с использованием катков', 'Возможность нанесения тонким слоем', 'Низкая стоимость']
+    },
+    'dorozhnye': {
+      title: 'Дорожные работы',
+      desc: 'Полный спектр работ по строительству, ремонту и обслуживанию дорог и прилегающих территорий.',
+      features: ['Установка бордюров', 'Устройство водоотводов', 'Нанесение разметки', 'Установка дорожных знаков']
+    },
+    'remont-dorog': {
+      title: 'Ремонт дорог',
+      desc: 'Капитальный и текущий ремонт дорожного полотна в Москве и Московской области.',
+      features: ['Оценка состояния дороги', 'Составление сметы', 'Проведение работ под ключ', 'Сдача объекта по акту']
+    },
+    'dvory': {
+      title: 'Асфальтирование дворов',
+      desc: 'Комплексное благоустройство придомовых территорий: устройство проездов, парковок и пешеходных дорожек.',
+      features: ['Установка бордюров', 'Устройство водоотводных лотков', 'Учет парковочных мест', 'Нанесение разметки']
+    },
+    'parkovki': {
+      title: 'Асфальтирование парковок',
+      desc: 'Устройство парковочных зон для торговых центров, офисов и жилых комплексов.',
+      features: ['Разметка парковочных мест', 'Укладка усиленного асфальта', 'Установка бордюров', 'Монтаж систем водоотведения']
+    },
+    'blagoustroystvo': {
+      title: 'Благоустройство',
+      desc: 'Полный спектр работ по приведению в порядок любых территорий: от частных домов до промышленных объектов.',
+      features: ['Установка бордюров и поребриков', 'Укладка тротуарной плитки', 'Монтаж систем водоотведения', 'Озеленение']
+    }
+  };
+
+  // СКРИПТ ЗАГРУЗКИ КОНТЕНТА
+  document.addEventListener('DOMContentLoaded', () => {
+    // Получаем ID услуги из URL (например, usluga.html?id=dvory)
+    const urlParams = new URLSearchParams(window.location.search);
+    const serviceId = urlParams.get('id');
+    
+    // Если ID передан и услуга существует в базе
+    if (serviceId && services[serviceId]) {
+      const data = services[serviceId];
+      
+      // Меняем Title страницы
+      document.title = data.title + ' | Гарант Благоустройств';
+      
+      // Меняем хлебные крошки
+      document.getElementById('breadcrumbs').innerHTML = `Главная / Услуги / ${data.title}`;
+      
+      // Меняем заголовок H1
+      document.getElementById('page-title').innerText = data.title;
+      
+      // Формируем список преимуществ
+      let featuresHTML = '';
+      data.features.forEach(f => {
+        featuresHTML += `<li>${f}</li>`;
+      });
+
+      // Вставляем контент на страницу
+      document.getElementById('content-box').innerHTML = `
+        <p style="font-size: 20px; font-weight: 500; margin-bottom: 30px; color: #222;">${data.desc}</p>
+        
+        <h2>Что входит в услугу</h2>
+        <p>Мы выполняем работы строго по ГОСТ и сдаем объекты точно в срок. Вот основные этапы, которые мы проходим:</p>
+        <ul>${featuresHTML}</ul>
+
+        <h2>Почему выбирают нас</h2>
+        <p>У нас собственная техника и свои асфальтобетонные заводы. Это позволяет нам держать низкие цены и гарантировать качество каждого квадратного метра. Даем официальную гарантию до 5 лет.</p>
+
+        <div class="cta-box">
+          <h3>Рассчитать стоимость</h3>
+          <p>Оставьте заявку, и мы подготовим точную смету на "${data.title}".</p>
+          <form onsubmit="alert('Заявка отправлена!'); return false;">
+            <input type="text" placeholder="Ваше имя" required>
+            <input type="tel" placeholder="Телефон" required>
+            <button type="submit" class="btn btn--primary">Отправить</button>
+          </form>
+        </div>
+      `;
+    } else {
+      // Если ID нет или он неверный — показываем общий список
+      document.getElementById('page-title').innerText = 'Все услуги';
+      document.getElementById('breadcrumbs').innerHTML = 'Главная / Услуги';
+      document.getElementById('content-box').innerHTML = '<p>Пожалуйста, выберите услугу из меню.</p>';
+    }
+  });
+</script>
+</body>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  
+  // 1. МАСКА ДЛЯ ТЕЛЕФОНА (с жестким +7)
+  const phoneInputs = document.querySelectorAll('input[type="tel"]');
+  phoneInputs.forEach(function(input) {
+    if (!input.value) input.value = '+7 ';
+    
+    input.addEventListener('focus', function() {
+      if (this.value === '') this.value = '+7 ';
+    });
+
+    input.addEventListener('input', function() {
+      let digits = this.value.replace(/\D/g, '');
+      if (digits.startsWith('8')) digits = '7' + digits.slice(1);
+      if (!digits.startsWith('7')) digits = '7' + digits;
+      digits = digits.slice(0, 11);
+
+      let formatted = '+7 ';
+      if (digits.length > 1) formatted += '(' + digits.slice(1, 4);
+      if (digits.length >= 5) formatted += ') ' + digits.slice(4, 7);
+      if (digits.length >= 8) formatted += '-' + digits.slice(7, 9);
+      if (digits.length >= 10) formatted += '-' + digits.slice(9, 11);
+
+      this.value = formatted;
+    });
+
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Backspace' && this.value === '+7 ') e.preventDefault();
+    });
+  });
+
+  // 2. ВАЛИДАЦИЯ ИМЕНИ (Только русские буквы, с большой буквы)
+  // Находим все поля, где в placeholder написано "Ваше имя"
+  const nameInputs = document.querySelectorAll('input[placeholder="Ваше имя"]');
+  
+  nameInputs.forEach(function(input) {
+    input.addEventListener('input', function() {
+      // Удаляем все символы, КРОМЕ русских букв и пробелов
+      // Регулярное выражение: [^а-яА-ЯёЁ\s] означает "всё, что НЕ является русской буквой или пробелом"
+      this.value = this.value.replace(/[^а-яА-ЯёЁ\s]/g, '');
+      
+      // Делаем первую букву заглавной
+      if (this.value.length > 0) {
+        this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1);
+      }
+    });
+  });
+
+});
+</script>
+
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 1. МЕНЯЕМ НАЗВАНИЕ УСЛУГИ -->
+  <title>Строительство дорог | Гарант Благоустройств</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ВСТАВЬТЕ СЮДА ВСЕ СТИЛИ ИЗ index.html (от *, *::before до конца @media) */
+    /* (Они точно такие же, как на главной, чтобы шапка и подвал выглядели одинаково) */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: #333; line-height: 1.6; background: #fff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; border: none; }
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 20px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; font-size: 16px; font-weight: 700; border-radius: 8px; text-transform: uppercase; }
+    .btn--primary { background: #d4a31a; color: #fff; border: 2px solid #d4a31a; }
+    .header-top { background: #2c2f33; color: #fff; padding: 10px 0; position: sticky; top: 0; z-index: 100; border-bottom: 3px solid #d4a31a; }
+    .header-top .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .header-logo { display: flex; align-items: center; gap: 15px; flex-shrink: 0; }
+    .header-logo img { height: 65px; width: auto; border-radius: 50%; object-fit: cover; }
+    .header-logo-text { display: flex; flex-direction: column; justify-content: center; line-height: 1.1; }
+    .header-logo-text span { font-size: 20px; font-weight: 800; color: #fff; text-transform: uppercase; }
+    .header-logo-text strong { color: #d4a31a; font-size: 20px; font-weight: 800; text-transform: uppercase; }
+    .header-menu { display: flex; gap: 20px; align-items: center; }
+    .header-menu > li > a { color: #fff; font-size: 14px; font-weight: 600; text-transform: uppercase; white-space: nowrap; }
+    .header-info { display: flex; align-items: center; gap: 15px; font-size: 14px; white-space: nowrap; }
+    .header-info a { color: #fff; font-weight: 800; font-size: 18px; }
+    .page-hero { background: #2c2f33; color: #fff; padding: 60px 0; border-bottom: 3px solid #d4a31a; }
+    .service-content { max-width: 900px; margin: 60px auto; padding: 0 20px; }
+    .service-content h2 { font-size: 32px; margin: 40px 0 20px; color: #2c2f33; text-transform: uppercase; }
+    .service-content p { font-size: 17px; color: #444; margin-bottom: 16px; }
+    .service-content ul { margin-bottom: 20px; padding-left: 20px; }
+    .service-content li { font-size: 17px; color: #444; margin-bottom: 10px; }
+    .footer { background: #2c2f33; color: #ccc; padding: 70px 0 0; }
+    .footer__inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
+    .footer__col h4 { color: #fff; font-size: 18px; margin-bottom: 20px; text-transform: uppercase; }
+    .footer__col a { display: block; margin-bottom: 12px; color: #ccc; }
+    .footer__bottom { border-top: 1px solid #3a3e44; padding: 24px 0; text-align: center; color: #777; }
+  </style>
+</head>
+<body>
+
+<!-- СКОПИРУЙТЕ СЮДА ШАПКУ ИЗ index.html (от <header> до </header>) -->
+<header class="header-top">
+  <div class="container">
+    <a href="index.html" class="header-logo">
+      <img src="img/logo.jpeg" alt="Логотип">
+      <div class="header-logo-text"><span>ГАРАНТ</span><strong>БЛАГОУСТРОЙСТВ</strong></div>
+    </a>
+    <ul class="header-menu">
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="prices.html">Цены</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+      <li><a href="docs.html">Документы</a></li>
+    </ul>
+    <div class="header-info"><span class="header-location">Москва и МО</span><a href="tel:+79269690325">+7 (926) 969-03-25</a></div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div style="color:#d4a31a; margin-bottom:10px;">Главная / Услуги / Строительство дорог</div>
+    <!-- 2. МЕНЯЕМ ЗАГОЛОВОК -->
+    <h1>Строительство дорог</h1>
+  </div>
+</section>
+
+<!-- 3. МЕНЯЕМ ТЕКСТ ОПИСАНИЯ УСЛУГИ -->
+<div class="service-content">
+  <p class="lead" style="font-size: 20px; font-weight: 500; margin-bottom: 30px;">
+    Мы выполняем полный цикл строительства автомобильных дорог в Москве и Московской области. От подготовки основания до укладки финишного слоя асфальта.
+  </p>
+  
+  <h2>Как мы работаем</h2>
+  <p>Наша компания использует только современные асфальтобетонные смеси и собственную тяжелую технику. Это позволяет гарантировать высокое качество покрытия и соблюдение всех ГОСТов.</p>
+  <ul>
+    <li>Геодезическая съемка и разметка участка</li>
+    <li>Подготовка основания (выемка грунта, укладка щебня и песка)</li>
+    <li>Укладка асфальтобетонной смеси</li>
+    <li>Уплотнение катками</li>
+  </ul>
+  
+  <p>Оставьте заявку, и наш инженер бесплатно выедет на объект для составления точной сметы.</p>
+</div>
+
+<!-- СКОПИРУЙТЕ СЮДА ПОДВАЛ ИЗ index.html (от <footer> до </footer>) -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__col">
+      <a href="index.html" class="header-logo" style="margin-bottom:20px;"><img src="img/logo.jpeg" alt="Логотип"><div class="header-logo-text"><span>ГАРАНТ</span><strong>БЛАГОУСТРОЙСТВ</strong></div></a>
+      <p style="color:#999;">Асфальтирование под ключ в Москве и МО. Собственные заводы и техника. Работаем с 2026 года.</p>
+    </div>
+    <div class="footer__col"><h4>Разделы</h4><a href="services.html">Услуги</a><a href="prices.html">Цены</a><a href="portfolio.html">Объекты</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a><a href="docs.html">Документы</a></div>
+    <div class="footer__col"><h4>Контакты</h4><a href="tel:+79269690325" style="font-size:18px; font-weight:800; color:#fff;">+7 (926) 969-03-25</a><p style="color:#777;">г. Москва и МО</p></div>
+  </div>
+  <div class="footer__bottom"><div class="container">© 2026 Гарант Благоустройств. Все права защищены.</div></div>
+</footer>
+
+</body>
+</html>

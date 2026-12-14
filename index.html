@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гарант Благоустройств — Асфальтирование под ключ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== СБРОС И БАЗА ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: #333; line-height: 1.6; background: #fff; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; border: none; font-family: inherit; transition: all 0.3s ease; }
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 20px; }
+    
+    /* ===== КНОПКИ ===== */
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 32px; font-size: 16px; font-weight: 700; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .btn--primary { background: #d4a31a; color: #fff; border: 2px solid #d4a31a; }
+    .btn--primary:hover { background: #b88a11; border-color: #b88a11; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(212,163,26,0.3); }
+    .btn--outline { border: 2px solid #d4a31a; color: #d4a31a; background: transparent; }
+    .btn--outline:hover { background: #d4a31a; color: #fff; transform: translateY(-2px); }
+    .btn--large { padding: 20px 40px; font-size: 18px; }
+    .btn--full { width: 100%; }
+
+    /* ===== ШАПКА ===== */
+    .header-top { background: #2c2f33; color: #fff; padding: 12px 0; position: sticky; top: 0; z-index: 100; border-bottom: 3px solid #d4a31a; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .header-top .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .header-logo { display: flex; align-items: center; gap: 15px; flex-shrink: 0; }
+    .header-logo img { height: 60px; width: auto; border-radius: 50%; object-fit: cover; transition: transform 0.3s ease; }
+    .header-logo:hover img { transform: scale(1.05); }
+    .header-logo-text { display: flex; flex-direction: column; justify-content: center; line-height: 1.1; }
+    .header-logo-text span { font-size: 18px; font-weight: 800; color: #fff; text-transform: uppercase; }
+    .header-logo-text strong { color: #d4a31a; font-size: 18px; font-weight: 800; text-transform: uppercase; }
+    
+    .header-menu { display: flex; gap: 25px; align-items: center; }
+    .header-menu > li > a { color: #fff; font-size: 14px; font-weight: 600; text-transform: uppercase; white-space: nowrap; position: relative; }
+    .header-menu > li > a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #d4a31a; transition: width 0.3s ease; }
+    .header-menu > li > a:hover::after { width: 100%; }
+    .header-menu > li > a:hover { color: #d4a31a; }
+    
+    .header-info { display: flex; align-items: center; gap: 20px; font-size: 14px; white-space: nowrap; }
+    .header-info a { color: #fff; font-weight: 800; font-size: 18px; }
+    .header-info a:hover { color: #d4a31a; }
+    .header-location { color: #aaa; font-weight: 500; }
+
+    /* Мобильное меню */
+    .burger { display: none; flex-direction: column; gap: 5px; background: none; padding: 5px; }
+    .burger span { display: block; width: 28px; height: 3px; background: #fff; border-radius: 3px; transition: 0.3s; }
+    .burger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* ===== МЕГА-МЕНЮ ===== */
+    .has-megamenu { position: relative; }
+    .megamenu { position: absolute; top: 100%; left: 0; display: none; z-index: 1000; padding-top: 15px; opacity: 0; transform: translateY(10px); transition: all 0.3s ease; }
+    .has-megamenu:hover .megamenu { display: flex; opacity: 1; transform: translateY(0); }
+    .megamenu-left { background: #d4a31a; width: 320px; padding: 10px 0; box-shadow: 0 15px 50px rgba(0,0,0,0.3); border-radius: 0 0 0 8px; }
+    .megamenu-left li { font-size: 15px; color: #fff; font-weight: 500; transition: background 0.2s; }
+    .megamenu-left li.has-submenu { padding: 16px 24px; font-weight: 700; cursor: pointer; }
+    .megamenu-left li a { display: block; width: 100%; padding: 14px 24px; color: #fff; }
+    .megamenu-left li:hover, .megamenu-left li.active { background: #b88a11; }
+    .megamenu-right { background: #f4f5f7; width: 320px; padding: 10px 0; box-shadow: 0 15px 50px rgba(0,0,0,0.3); display: none; position: absolute; left: 100%; top: 15px; border-radius: 0 8px 8px 0; }
+    .megamenu-left li.has-submenu:hover + .megamenu-right, .megamenu-left li.has-submenu.active + .megamenu-right { display: block; }
+    .megamenu-right li { font-size: 14px; color: #444; }
+    .megamenu-right li a { display: block; padding: 14px 24px; color: #444; }
+    .megamenu-right li:hover { background: #e5e7eb; color: #000; padding-left: 28px; transition: padding 0.2s; }
+    .megamenu-calc { background: #2c2f33; padding: 20px 24px; display: flex; justify-content: center; gap: 10px; font-weight: 700; color: #d4a31a; position: absolute; bottom: 0; left: 0; width: 320px; border-radius: 0 0 0 8px; transition: background 0.3s; }
+    .megamenu-calc:hover { background: #1a1c1f; }
+
+    /* ===== ГЛАВНЫЙ БАННЕР ===== */
+    .hero { background: linear-gradient(135deg, #2c2f33 0%, #3a3e44 100%); color: #fff; padding: 100px 0; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(212,163,26,0.05) 0%, transparent 60%); pointer-events: none; }
+    .hero__inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 2; }
+    .hero__badge { display: inline-block; background: rgba(212,163,26,.15); color: #d4a31a; padding: 8px 16px; border-left: 4px solid #d4a31a; font-size: 14px; font-weight: 700; margin-bottom: 24px; text-transform: uppercase; border-radius: 0 4px 4px 0; }
+    .hero h1 { font-size: 56px; line-height: 1.1; font-weight: 800; margin-bottom: 20px; text-transform: uppercase; letter-spacing: -1px; }
+    .hero__subtitle { font-size: 20px; color: #ccc; margin-bottom: 40px; font-weight: 300; }
+    .hero__features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 30px; margin-bottom: 50px; }
+    .hero__features li { padding-left: 30px; font-size: 16px; position: relative; }
+    .hero__features li::before { content: '✔'; position: absolute; left: 0; color: #d4a31a; font-weight: 900; font-size: 18px; }
+    .hero__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .stat { text-align: center; padding: 24px 10px; background: rgba(255,255,255,.03); border-radius: 12px; border: 1px solid rgba(255,255,255,.08); transition: transform 0.3s; }
+    .stat:hover { transform: translateY(-5px); background: rgba(255,255,255,.05); border-color: #d4a31a; }
+    .stat strong { display: block; font-size: 32px; color: #d4a31a; margin-bottom: 5px; }
+    .stat span { font-size: 13px; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ===== ФОРМЫ ===== */
+    .form { display: flex; flex-direction: column; gap: 20px; background: #fff; padding: 40px; border-radius: 16px; color: #2c2f33; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+    .form h3 { font-size: 24px; font-weight: 800; color: #ffffff !important; text-transform: uppercase; margin-bottom: 5px; }
+    .form p { color: #dddddd !important; font-size: 15px; margin-bottom: 10px; }
+    .form input { width: 100%; padding: 18px 20px; border: 2px solid #e5e7eb; border-radius: 10px; font-size: 16px; background: #f9fafb; color: #2c2f33; transition: all 0.3s; font-family: inherit; }
+    .form input:focus { outline: none; border-color: #d4a31a; background: #fff; box-shadow: 0 0 0 4px rgba(212,163,26,0.1); }
+    .form input::placeholder { color: #9ca3af; }
+    
+    .hero__form-wrap { background: #2c2f33; padding: 10px; border-radius: 20px; }
+
+    /* ===== СЕКЦИИ ===== */
+    .section { padding: 100px 0; }
+    .section--gray { background: #f4f5f7; }
+    .section__head { text-align: center; max-width: 800px; margin: 0 auto 60px; }
+    .section__tag { color: #d4a31a; font-weight: 800; text-transform: uppercase; font-size: 14px; letter-spacing: 1px; }
+    .section__head h2 { font-size: 42px; font-weight: 800; color: #2c2f33; text-transform: uppercase; margin-top: 10px; line-height: 1.2; }
+    
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .card { background: #fff; border: 2px solid #f4f5f7; border-radius: 16px; padding: 40px 30px; display: flex; flex-direction: column; transition: all 0.4s ease; position: relative; overflow: hidden; }
+    .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: #d4a31a; transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+    .card:hover { border-color: transparent; transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+    .card:hover::before { transform: scaleX(1); }
+    .card__icon { font-size: 50px; margin-bottom: 25px; }
+    .card h3 { font-size: 22px; font-weight: 800; color: #2c2f33; margin-bottom: 15px; }
+    .card p { color: #666; margin-bottom: 30px; flex: 1; font-size: 15px; }
+    .card__price { font-size: 28px; font-weight: 800; color: #2c2f33; margin-bottom: 25px; }
+
+    /* ===== ПОДВАЛ ===== */
+    .footer { background: #2c2f33; color: #ccc; padding: 80px 0 0; }
+    .footer__inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; padding-bottom: 50px; }
+    .footer__col h4 { color: #fff; font-size: 18px; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
+    .footer__col a { display: block; margin-bottom: 15px; color: #aaa; font-size: 15px; }
+    .footer__col a:hover { color: #d4a31a; padding-left: 5px; }
+    .footer__bottom { border-top: 1px solid #3a3e44; padding: 30px 0; text-align: center; color: #777; font-size: 14px; }
+
+    /* ===== МОДАЛЬНОЕ ОКНО ===== */
+    .modal { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; opacity: 0; transition: opacity 0.3s ease; }
+    .modal.active { display: flex; opacity: 1; }
+    .modal__overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); }
+    .modal__content { position: relative; background: #fff; padding: 50px; border-radius: 16px; max-width: 500px; width: 100%; transform: translateY(20px); transition: transform 0.3s ease; border-top: 6px solid #d4a31a; }
+    .modal.active .modal__content { transform: translateY(0); }
+    .modal__close { position: absolute; top: 20px; right: 20px; background: #f4f5f7; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; color: #666; display: flex; align-items: center; justify-content: center; }
+    .modal__close:hover { background: #d4a31a; color: #fff; transform: rotate(90deg); }
+    .modal h3 { font-size: 28px; margin-bottom: 10px; color: #2c2f33; text-transform: uppercase; font-weight: 800; }
+    .modal p { color: #666; margin-bottom: 30px; }
+
+    /* ===== АДАПТИВ ===== */
+    @media (max-width: 1200px) {
+      .header-menu { gap: 15px; }
+      .hero h1 { font-size: 46px; }
+    }
+    @media (max-width: 1024px) {
+      .header-menu, .header-info { display: none; }
+      .burger { display: flex; }
+      .hero__inner { grid-template-columns: 1fr; text-align: center; }
+      .hero__features { justify-content: center; }
+      .hero__stats { justify-content: center; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      
+      /* Мобильное меню */
+      .header-menu.active { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: #2c2f33; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border-bottom: 3px solid #d4a31a; }
+      .header-menu.active > li { width: 100%; }
+      .header-menu.active > li > a { display: block; padding: 15px 0; border-bottom: 1px solid #3a3e44; }
+      .megamenu { position: static; display: none !important; padding-top: 0; }
+      .header-menu.active .has-megamenu:hover .megamenu { display: block !important; }
+      .megamenu-left { width: 100%; border-radius: 0; }
+      .megamenu-right { position: static; width: 100%; display: none !important; box-shadow: none; }
+      .megamenu-left li.has-submenu:hover + .megamenu-right { display: block !important; }
+    }
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 32px; }
+      .hero__features { grid-template-columns: 1fr; }
+      .hero__stats { grid-template-columns: 1fr 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      .footer__inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+      .section { padding: 60px 0; }
+      .form { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header-top">
+  <div class="container">
+    <a href="index.html" class="header-logo">
+      <img src="img/logo.jpeg" alt="Логотип">
+      <div class="header-logo-text"><span>ГАРАНТ</span><strong>БЛАГОУСТРОЙСТВ</strong></div>
+    </a>
+    
+    <!-- Кнопка мобильного меню -->
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+
+    <ul class="header-menu" id="nav-menu">
+      <li class="has-megamenu">
+        <a>Услуги ▾</a>
+        <div class="megamenu">
+          <ul class="megamenu-left">
+            <li class="has-submenu active">Услуги асфальтирования ›</li>
+            <li><a href="usluga.html?id=stroitelstvo">Строительство дорог</a></li>
+            <li><a href="usluga.html?id=ukladka">Укладка асфальта</a></li>
+            <li><a href="usluga.html?id=yamochniy">Ямочный ремонт</a></li>
+            <li><a href="usluga.html?id=blagoustroystvo">Благоустройство</a></li>
+          </ul>
+          <ul class="megamenu-right">
+            <li><a href="usluga.html?id=stroitelstvo">Строительство дорог</a></li>
+            <li><a href="usluga.html?id=ukladka">Укладка асфальта</a></li>
+            <li><a href="usluga.html?id=yamochniy">Ямочный ремонт</a></li>
+            <li><a href="usluga.html?id=asfaltirovka">Асфальтировка</a></li>
+            <li><a href="usluga.html?id=remont-asfalta">Ремонт асфальта</a></li>
+            <li><a href="usluga.html?id=zamena">Замена асфальта</a></li>
+            <li><a href="usluga.html?id=kroshka">Укладка асфальтовой крошки</a></li>
+            <li><a href="usluga.html?id=dorozhnye">Дорожные работы</a></li>
+            <li><a href="usluga.html?id=remont-dorog">Ремонт дорог</a></li>
+            <li><a href="usluga.html?id=dvory">Асфальтирование дворов</a></li>
+            <li><a href="usluga.html?id=parkovki">Асфальтирование парковок</a></li>
+            <li><a href="zaasfaltirovat-dorogu.html">Заасфальтировать дорогу</a></li>
+          </ul>
+          <a href="zaasfaltirovat-dorogu.html" class="megamenu-calc">🧮 Онлайн-Калькулятор</a>
+        </div>
+      </li>
+      <li><a href="about.html">О компании</a></li>
+      <li><a href="prices.html">Цены</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+      <li><a href="portfolio.html">Объекты</a></li>
+      <li><a href="docs.html">Документы</a></li>
+    </ul>
+    
+    <div class="header-info">
+      <span class="header-location">Москва и МО</span>
+      <a href="tel:+79269690325">+7 (926) 969-03-25</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero__inner">
+    <div>
+      <div class="hero__badge">Асфальтирование под ключ</div>
+      <h1>от 350 ₽/м² в Москве и МО</h1>
+      <p class="hero__subtitle">Рассчитаем несколько вариантов асфальтирования под разный бюджет</p>
+      <ul class="hero__features">
+        <li>Бесплатный выезд специалиста</li>
+        <li>Гарантия до 5 лет</li>
+        <li>Асфальтируем до 10 000 кв.м. в сутки</li>
+        <li>Работаем на собственной технике</li>
+      </ul>
+      <div style="display:flex; gap:20px; margin-bottom:60px; flex-wrap:wrap;">
+        <a href="zaasfaltirovat-dorogu.html" class="btn btn--primary btn--large">Рассчитать стоимость</a>
+        <button class="btn btn--outline btn--large" onclick="openModal()">Заказать звонок</button>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><strong>1 млн+</strong><span>кв.м. дорог</span></div>
+        <div class="stat"><strong>2</strong><span>своих завода</span></div>
+        <div class="stat"><strong>5 лет</strong><span>гарантия</span></div>
+        <div class="stat"><strong>с 2026</strong><span>года</span></div>
+      </div>
+    </div>
+    <div class="hero__form-wrap">
+      <div class="form">
+        <h3>Пришлём КП за 20 минут</h3>
+        <p>Оставьте заявку — рассчитаем стоимость</p>
+        <form onsubmit="alert('Заявка отправлена!'); return false;">
+          <input type="text" placeholder="Ваше имя" required style="margin-bottom:15px;">
+          <input type="tel" placeholder="+7 (___) ___-__-__" required style="margin-bottom:20px;">
+          <button type="submit" class="btn btn--primary btn--full">Получить расчёт</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--gray">
+  <div class="container">
+    <div class="section__head">
+      <span class="section__tag">Популярные услуги</span>
+      <h2>Что мы делаем</h2>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card__icon">🛣️</div>
+        <h3>Строительство дорог</h3>
+        <p>Дороги, дворы, территории с гарантией и соблюдением ГОСТ</p>
+        <div class="card__price">от 350 ₽/м²</div>
+        <a href="usluga.html?id=stroitelstvo" class="btn btn--outline btn--full">Подробнее</a>
+      </article>
+      <article class="card">
+        <div class="card__icon">🪨</div>
+        <h3>Укладка крошки</h3>
+        <p>Быстрое и недорогое решение для дачных дорог</p>
+        <div class="card__price">от 350 ₽/м²</div>
+        <a href="usluga.html?id=kroshka" class="btn btn--outline btn--full">Подробнее</a>
+      </article>
+      <article class="card">
+        <div class="card__icon">🔧</div>
+        <h3>Ямочный ремонт</h3>
+        <p>Оперативное устранение ям и дефектов</p>
+        <div class="card__price">от 1620 ₽/м²</div>
+        <a href="usluga.html?id=yamochniy" class="btn btn--outline btn--full">Подробнее</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__col">
+      <a href="index.html" class="header-logo" style="margin-bottom:25px;"><img src="img/logo.jpeg" alt="Логотип"><div class="header-logo-text"><span>ГАРАНТ</span><strong>БЛАГОУСТРОЙСТВ</strong></div></a>
+      <p style="color:#999; font-size:15px;">Асфальтирование под ключ в Москве и МО. Собственные заводы и техника.</p>
+    </div>
+    <div class="footer__col"><h4>Разделы</h4><a href="services.html">Услуги</a><a href="prices.html">Цены</a><a href="portfolio.html">Объекты</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a><a href="docs.html">Документы</a></div>
+    <div class="footer__col"><h4>Контакты</h4><a href="tel:+79269690325" style="font-size:20px; font-weight:800; color:#fff; margin-bottom:10px;">+7 (926) 969-03-25</a><p style="color:#777;">г. Москва и МО</p></div>
+  </div>
+  <div class="footer__bottom"><div class="container">© 2026 Гарант Благоустройств. Все права защищены.</div></div>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div class="modal" id="modal">
+  <div class="modal__overlay" onclick="closeModal()"></div>
+  <div class="modal__content">
+    <button class="modal__close" onclick="closeModal()">✕</button>
+    <h3>Заказать звонок</h3>
+    <p>Оставьте номер, и мы перезвоним в течение 20 минут.</p>
+    <form onsubmit="alert('Заявка отправлена!'); closeModal(); return false;">
+      <input type="text" placeholder="Ваше имя" required style="width:100%; padding:16px; border:2px solid #e5e7eb; border-radius:8px; margin-bottom:15px; font-size:16px;">
+      <input type="tel" placeholder="+7 (___) ___-__-__" required style="width:100%; padding:16px; border:2px solid #e5e7eb; border-radius:8px; margin-bottom:20px; font-size:16px;">
+      <button type="submit" class="btn btn--primary btn--full">Отправить</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // 1. МОБИЛЬНОЕ МЕНЮ
+  const burger = document.getElementById('burger');
+  const navMenu = document.getElementById('nav-menu');
+  if(burger) {
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+  }
+
+  // 2. МОДАЛЬНОЕ ОКНО
+  const modal = document.getElementById('modal');
+  function openModal() {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // 3. МАСКА ТЕЛЕФОНА И ВАЛИДАЦИЯ ИМЕНИ
+  document.addEventListener('DOMContentLoaded', function() {
+    // Телефон
+    document.querySelectorAll('input[type="tel"]').forEach(function(input) {
+      if (!input.value) input.value = '+7 ';
+      input.addEventListener('focus', function() { if (this.value === '') this.value = '+7 '; });
+      input.addEventListener('input', function() {
+        let digits = this.value.replace(/\D/g, '');
+        if (digits.startsWith('8')) digits = '7' + digits.slice(1);
+        if (!digits.startsWith('7')) digits = '7' + digits;
+        digits = digits.slice(0, 11);
+        let formatted = '+7 ';
+        if (digits.length > 1) formatted += '(' + digits.slice(1, 4);
+        if (digits.length >= 5) formatted += ') ' + digits.slice(4, 7);
+        if (digits.length >= 8) formatted += '-' + digits.slice(7, 9);
+        if (digits.length >= 10) formatted += '-' + digits.slice(9, 11);
+        this.value = formatted;
+      });
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Backspace' && this.value === '+7 ') e.preventDefault();
+      });
+    });
+
+    // Имя
+    document.querySelectorAll('input[placeholder="Ваше имя"]').forEach(function(input) {
+      input.addEventListener('input', function() {
+        this.value = this.value.replace(/[^а-яА-ЯёЁ\s]/g, '');
+        if (this.value.length > 0) {
+          this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1);
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

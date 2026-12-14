@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Цены | Гарант Благоустройств</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ВСТАВЬТЕ СЮДА ВСЕ СТИЛИ ИЗ ПУНКТА 1 */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: #333; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 20px; }
+    .header-top { background: #2c2f33; color: #fff; padding: 10px 0; position: sticky; top: 0; z-index: 100; border-bottom: 3px solid #d4a31a; }
+    .header-top .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .header-logo { display: flex; align-items: center; gap: 15px; flex-shrink: 0; }
+    .header-logo img { height: 65px; width: auto; border-radius: 50%; object-fit: cover; }
+    .header-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .header-logo-text span { font-size: 20px; font-weight: 800; color: #fff; text-transform: uppercase; }
+    .header-logo-text strong { color: #d4a31a; font-size: 20px; font-weight: 800; text-transform: uppercase; }
+    .header-menu { display: flex; gap: 20px; align-items: center; }
+    .header-menu > li > a { color: #fff; font-size: 14px; font-weight: 600; text-transform: uppercase; white-space: nowrap; }
+    .header-info { display: flex; align-items: center; gap: 15px; font-size: 14px; white-space: nowrap; }
+    .header-info a { color: #fff; font-weight: 800; font-size: 18px; }
+    .page-hero { background: #2c2f33; color: #fff; padding: 60px 0; border-bottom: 3px solid #d4a31a; }
+    .price-table { width: 100%; border-collapse: collapse; margin: 60px 0; }
+    .price-table th { background: #2c2f33; color: #fff; padding: 18px; text-align: left; text-transform: uppercase; font-size: 15px; }
+    .price-table td { padding: 16px; border-bottom: 1px solid #eee; font-size: 16px; }
+    .price-table td:last-child { font-weight: 800; color: #d4a31a; text-align: right; white-space: nowrap; }
+    .footer { background: #2c2f33; color: #ccc; padding: 70px 0 0; }
+    .footer__inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
+    .footer__col h4 { color: #fff; font-size: 18px; margin-bottom: 20px; text-transform: uppercase; }
+    .footer__col a { display: block; margin-bottom: 12px; color: #ccc; }
+    .footer__bottom { border-top: 1px solid #3a3e44; padding: 24px 0; text-align: center; color: #777; }
+  </style>
+</head>
+<body>
+
+<header class="header-top">
+  <div class="container">
+    <a href="index.html" class="header-logo">
+      <img src="img/logo.jpeg" alt="Логотип">
+      <div class="header-logo-text"><span>ГАРАНТ</span><strong>БЛАГОУСТРОЙСТВ</strong></div>
+    </a>
+    <ul class="header-menu">
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="prices.html" style="color:#d4a31a;">Цены</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+      <li><a href="portfolio.html">Объекты</a></li>
+    </ul>
+    <div class="header-info"><span class="header-location">Москва и МО</span><a href="tel:+79269690325">+7 (926) 969-03-25</a></div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container"><h1>Прайс-лист на услуги</h1></div>
+</section>
+
+<section class="container">
+  <table class="price-table">
+    <tr><th>Вид работ</th><th>Ед. изм.</th><th>Цена</th></tr>
+    <tr><td>Асфальтирование крупнозернистым асфальтом (4–5 см)</td><td>м²</td><td>950 ₽</td></tr>
+    <tr><td>Асфальтирование мелкозернистым асфальтом (4–5 см)</td><td>м²</td><td>900 ₽</td></tr>
+    <tr><td>Асфальтирование песчаным асфальтом (4–5 см)</td><td>м²</td><td>750 ₽</td></tr>
+    <tr><td>Асфальтирование ЩМА</td><td>м²</td><td>1400 ₽</td></tr>
+    <tr><td>Укладка мелкозернистого асфальта</td><td>м²</td><td>1100 ₽</td></tr>
+    <tr><td>Ямочный ремонт асфальта</td><td>м²</td><td>1620 ₽</td></tr>
+    <tr><td>Установка бордюра БР 1000×300×150</td><td>м.п.</td><td>1900 ₽</td></tr>
+  </table>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__col">
+      <a href="index.html" class="header-logo" style="margin-bottom:20px;"><img src="img/logo.jpeg" alt="Логотип"><div class="header-logo-text"><span>ГАРАНТ</span><strong>БЛАГОУСТРОЙСТВ</strong></div></a>
+      <p style="color:#999;">Асфальтирование под ключ в Москве и МО. Собственные заводы и техника. Работаем с 2026 года.</p>
+    </div>
+    <div class="footer__col"><h4>Разделы</h4><a href="services.html">Услуги</a><a href="prices.html">Цены</a><a href="portfolio.html">Объекты</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a></div>
+    <div class="footer__col"><h4>Контакты</h4><a href="tel:+79269690325" style="font-size:18px; font-weight:800; color:#fff;">+7 (926) 969-03-25</a><p style="color:#777;">г. Москва и МО</p></div>
+  </div>
+  <div class="footer__bottom"><div class="container">© 2026 Гарант Благоустройств. Все права защищены.</div></div>
+</footer>
+
+</body>
+</html>

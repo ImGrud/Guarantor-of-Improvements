@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заасфальтировать дорогу | Гарант Благоустройств</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ВСТАВЬТЕ СЮДА ВСЕ СТИЛИ ИЗ ПУНКТА 1 (от *, *::before до конца @media) */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: #333; line-height: 1.6; background: #fff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; border: none; }
+    .container { max-width: 1300px; margin: 0 auto; padding: 0 20px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; font-size: 16px; font-weight: 700; border-radius: 8px; text-transform: uppercase; }
+    .btn--primary { background: #d4a31a; color: #fff; border: 2px solid #d4a31a; }
+    .header-top { background: #2c2f33; color: #fff; padding: 10px 0; position: sticky; top: 0; z-index: 100; border-bottom: 3px solid #d4a31a; }
+    .header-top .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .header-logo { display: flex; align-items: center; gap: 15px; flex-shrink: 0; }
+    .header-logo img { height: 65px; width: auto; border-radius: 50%; object-fit: cover; }
+    .header-logo-text { display: flex; flex-direction: column; justify-content: center; line-height: 1.1; }
+    .header-logo-text span { font-size: 20px; font-weight: 800; color: #fff; text-transform: uppercase; }
+    .header-logo-text strong { color: #d4a31a; font-size: 20px; font-weight: 800; text-transform: uppercase; }
+    .header-menu { display: flex; gap: 20px; align-items: center; }
+    .header-menu > li > a { color: #fff; font-size: 14px; font-weight: 600; text-transform: uppercase; white-space: nowrap; }
+    .header-menu > li > a:hover { color: #d4a31a; }
+    .header-info { display: flex; align-items: center; gap: 15px; font-size: 14px; white-space: nowrap; }
+    .header-info a { color: #fff; font-weight: 800; font-size: 18px; }
+    .header-location { color: #aaa; }
+    .page-hero { background: #2c2f33; color: #fff; padding: 60px 0; border-bottom: 3px solid #d4a31a; }
+    .content { max-width: 900px; margin: 60px auto; padding: 0 20px; }
+    .content h2 { font-size: 32px; margin: 40px 0 20px; color: #2c2f33; text-transform: uppercase; }
+    .content p { font-size: 17px; color: #444; margin-bottom: 16px; }
+    .price-table { width: 100%; border-collapse: collapse; margin: 30px 0; }
+    .price-table th { background: #2c2f33; color: #fff; padding: 15px; text-align: left; }
+    .price-table td { padding: 15px; border-bottom: 1px solid #eee; }
+    .calc-box { background: #f4f5f7; border: 2px solid #d4a31a; border-radius: 12px; padding: 40px; margin-top: 40px; }
+    .calc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .calc-form input, .calc-form select { width: 100%; padding: 15px; border: 2px solid #ccc; border-radius: 8px; font-size: 16px; }
+    .calc-btn { background: #d4a31a; color: #fff; padding: 15px 30px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; border: none; margin-top: 20px; width: 100%; text-transform: uppercase; }
+    .calc-result { display: none; margin-top: 20px; font-size: 24px; font-weight: 800; color: #2c2f33; text-align: center; }
+    .footer { background: #2c2f33; color: #ccc; padding: 70px 0 0; }
+    .footer__inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
+    .footer__col h4 { color: #fff; font-size: 18px; margin-bottom: 20px; text-transform: uppercase; }
+    .footer__col a { display: block; margin-bottom: 12px; color: #ccc; }
+    .footer__bottom { border-top: 1px solid #3a3e44; padding: 24px 0; text-align: center; color: #777; }
+  </style>
+</head>
+<body>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  
+  // 1. МАСКА ДЛЯ ТЕЛЕФОНА (с жестким +7)
+  const phoneInputs = document.querySelectorAll('input[type="tel"]');
+  phoneInputs.forEach(function(input) {
+    if (!input.value) input.value = '+7 ';
+    
+    input.addEventListener('focus', function() {
+      if (this.value === '') this.value = '+7 ';
+    });
+
+    input.addEventListener('input', function() {
+      let digits = this.value.replace(/\D/g, '');
+      if (digits.startsWith('8')) digits = '7' + digits.slice(1);
+      if (!digits.startsWith('7')) digits = '7' + digits;
+      digits = digits.slice(0, 11);
+
+      let formatted = '+7 ';
+      if (digits.length > 1) formatted += '(' + digits.slice(1, 4);
+      if (digits.length >= 5) formatted += ') ' + digits.slice(4, 7);
+      if (digits.length >= 8) formatted += '-' + digits.slice(7, 9);
+      if (digits.length >= 10) formatted += '-' + digits.slice(9, 11);
+
+      this.value = formatted;
+    });
+
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Backspace' && this.value === '+7 ') e.preventDefault();
+    });
+  });
+
+  // 2. ВАЛИДАЦИЯ ИМЕНИ (Только русские буквы, с большой буквы)
+  // Находим все поля, где в placeholder написано "Ваше имя"
+  const nameInputs = document.querySelectorAll('input[placeholder="Ваше имя"]');
+  
+  nameInputs.forEach(function(input) {
+    input.addEventListener('input', function() {
+      // Удаляем все символы, КРОМЕ русских букв и пробелов
+      // Регулярное выражение: [^а-яА-ЯёЁ\s] означает "всё, что НЕ является русской буквой или пробелом"
+      this.value = this.value.replace(/[^а-яА-ЯёЁ\s]/g, '');
+      
+      // Делаем первую букву заглавной
+      if (this.value.length > 0) {
+        this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1);
+      }
+    });
+  });
+
+});
+</script>
+
+<header class="header-top">
+  <div class="container">
+    <a href="index.html" class="header-logo">
+      <img src="img/logo.jpeg" alt="Логотип">
+      <div class="header-logo-text"><span>ГАРАНТ</span><strong>БЛАГОУСТРОЙСТВ</strong></div>
+    </a>
+    <ul class="header-menu">
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="prices.html">Цены</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+      <li><a href="portfolio.html">Объекты</a></li>
+    </ul>
+    <div class="header-info"><span class="header-location">Москва и МО</span><a href="tel:+79269690325">+7 (926) 969-03-25</a></div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div style="color:#d4a31a; margin-bottom:10px;">Главная / Услуги / Заасфальтировать дорогу</div>
+    <h1>Заасфальтировать дорогу</h1>
+  </div>
+</section>
+
+<section class="content">
+  <h2>Стоимость услуги</h2>
+  <table class="price-table">
+    <tr><th>Наименование</th><th>Цена</th></tr>
+    <tr><td>Устройство покрытия из мелкозернистого асфальта</td><td>380 ₽/м²</td></tr>
+    <tr><td>Устройство покрытия из песчаного асфальта</td><td>415 ₽/м²</td></tr>
+    <tr><td>Устройство покрытия из крупнозернистого асфальта</td><td>430 ₽/м²</td></tr>
+  </table>
+
+  <h2>Калькулятор стоимости</h2>
+  <div class="calc-box">
+    <div class="calc-form">
+      <select id="workType">
+        <option value="380">Мелкозернистый асфальт (380 р/м²)</option>
+        <option value="415">Песчаный асфальт (415 р/м²)</option>
+        <option value="430">Крупнозернистый асфальт (430 р/м²)</option>
+      </select>
+      <input type="number" id="area" placeholder="Площадь, м²" min="1">
+    </div>
+    <button class="calc-btn" onclick="calc()">Рассчитать</button>
+    <div class="calc-result" id="result"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__col">
+      <a href="index.html" class="header-logo" style="margin-bottom:20px;"><img src="img/logo.jpeg" alt="Логотип"><div class="header-logo-text"><span>ГАРАНТ</span><strong>БЛАГОУСТРОЙСТВ</strong></div></a>
+      <p style="color:#999;">Асфальтирование под ключ в Москве и МО. Собственные заводы и техника. Работаем с 2026 года.</p>
+    </div>
+    <div class="footer__col"><h4>Разделы</h4><a href="services.html">Услуги</a><a href="prices.html">Цены</a><a href="portfolio.html">Объекты</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a></div>
+    <div class="footer__col"><h4>Контакты</h4><a href="tel:+79269690325" style="font-size:18px; font-weight:800; color:#fff;">+7 (926) 969-03-25</a><p style="color:#777;">г. Москва и МО</p></div>
+  </div>
+  <div class="footer__bottom"><div class="container">© 2026 Гарант Благоустройств. Все права защищены.</div></div>
+</footer>
+
+<script>
+  function calc() {
+    const price = document.getElementById('workType').value;
+    const area = document.getElementById('area').value;
+    const res = document.getElementById('result');
+    if(area > 0) {
+      res.style.display = 'block';
+      res.innerText = 'Примерная стоимость: ' + (price * area).toLocaleString('ru-RU') + ' ₽';
+    } else { alert('Введите площадь'); }
+  }
+</script>
+</body>
+</html>
